@@ -1,6 +1,8 @@
 package com.example.sosintervention;
 
 import android.os.Bundle;
+import android.widget.CheckBox;
+import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -9,16 +11,51 @@ import java.util.ArrayList;
 // الشاشة الرئيسية للتطبيق (دليل الخبراء)
 public class MainActivity extends AppCompatActivity {
 
-    // قائمة الخبراء المحملة في الذاكرة
+    // القائمة الكاملة لجميع الخبراء (لا تتغير أبدا)
     private ArrayList<Expert> listeExperts;
+    // القائمة التي يتم عرضها حاليا (تتغير حسب الفلتر)
+    private ArrayList<Expert> listeAffichee;
+    // المحول (ننشئه مرة واحدة فقط)
+    private ExpertAdapter adapter;
+
+    private CheckBox checkDisponibles;
+    private ListView listViewExperts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // ربط عناصر الواجهة
+        checkDisponibles = findViewById(R.id.checkDisponibles);
+        listViewExperts = findViewById(R.id.listViewExperts);
+
         // تحميل قائمة الخبراء عند بدء التطبيق
         listeExperts = chargerExperts();
+
+        // في البداية نعرض كل الخبراء
+        listeAffichee = new ArrayList<>(listeExperts);
+
+        // إنشاء المحول مرة واحدة فقط وربطه بالقائمة
+        adapter = new ExpertAdapter(this, listeAffichee);
+        listViewExperts.setAdapter(adapter);
+
+        // عند تفعيل أو إلغاء الفلتر نحدث المحول الموجود دون إنشاء محول جديد
+        checkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> filtrerListe(isChecked));
+    }
+
+    // دالة التصفية: تحدث المحول الموجود
+    private void filtrerListe(boolean seulementDisponibles) {
+        // نبني القائمة الجديدة من القائمة الكاملة
+        ArrayList<Expert> resultat = new ArrayList<>();
+        for (Expert e : listeExperts) {
+            if (!seulementDisponibles || e.isEstDisponible()) {
+                resultat.add(e);
+            }
+        }
+        // نفرغ المحول ونضيف النتيجة (التحديث يتم تلقائيا)
+        adapter.clear();
+        adapter.addAll(resultat);
     }
 
     // دالة تقوم بتحميل 12 خبيرا في الذاكرة
