@@ -1,5 +1,6 @@
 package com.example.sosintervention;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.ListView;
@@ -11,9 +12,22 @@ import java.util.ArrayList;
 // الشاشة الرئيسية للتطبيق (دليل الخبراء)
 public class MainActivity extends AppCompatActivity {
 
+    // مفاتيح putExtra (تبدأ بالأحرف الأولى من الاسم)
+    public static final String KEY_NOM = "FM_EXPERT_NOM";
+    public static final String KEY_SPECIALITE = "FM_EXPERT_SPECIALITE";
+    public static final String KEY_TARIF = "FM_EXPERT_TARIF";
+    public static final String KEY_TEL = "FM_EXPERT_TEL";
+    public static final String KEY_EMAIL = "FM_EXPERT_EMAIL";
+    public static final String KEY_LAT = "FM_EXPERT_LAT";
+    public static final String KEY_LNG = "FM_EXPERT_LNG";
+    public static final String KEY_DISPO = "FM_EXPERT_DISPO";
+    public static final String KEY_ICONE = "FM_EXPERT_ICONE";
+    public static final String KEY_POSITION = "FM_EXPERT_POSITION";
+    public static final String KEY_TOTAL = "FM_EXPERT_TOTAL";
+
     // القائمة الكاملة لجميع الخبراء (لا تتغير أبدا)
     private ArrayList<Expert> listeExperts;
-    // القائمة التي يتم عرضها حاليا (تتغير حسب الفلتر)
+    // القائمة التي يتم عرضها حاليا
     private ArrayList<Expert> listeAffichee;
     // المحول (ننشئه مرة واحدة فقط)
     private ExpertAdapter adapter;
@@ -32,28 +46,45 @@ public class MainActivity extends AppCompatActivity {
 
         // تحميل قائمة الخبراء عند بدء التطبيق
         listeExperts = chargerExperts();
-
-        // في البداية نعرض كل الخبراء
         listeAffichee = new ArrayList<>(listeExperts);
 
-        // إنشاء المحول مرة واحدة فقط وربطه بالقائمة
+        // إنشاء المحول مرة واحدة فقط
         adapter = new ExpertAdapter(this, listeAffichee);
         listViewExperts.setAdapter(adapter);
 
         // عند تفعيل أو إلغاء الفلتر نحدث المحول الموجود دون إنشاء محول جديد
         checkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> filtrerListe(isChecked));
+
+        // عند الضغط على سطر نفتح شاشة التفاصيل
+        listViewExperts.setOnItemClickListener((parent, view, position, id) -> {
+            Expert e = adapter.getItem(position);
+
+            // Intent صريح نحو DetailActivity
+            Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+            intent.putExtra(KEY_NOM, e.getNom());
+            intent.putExtra(KEY_SPECIALITE, e.getSpecialite());
+            intent.putExtra(KEY_TARIF, e.getTarifHoraire());
+            intent.putExtra(KEY_TEL, e.getTelephone());
+            intent.putExtra(KEY_EMAIL, e.getEmail());
+            intent.putExtra(KEY_LAT, e.getLatitude());
+            intent.putExtra(KEY_LNG, e.getLongitude());
+            intent.putExtra(KEY_DISPO, e.isEstDisponible());
+            intent.putExtra(KEY_ICONE, e.getIconeResId());
+            // الموضع في القائمة المعروضة (يبدأ من 1) وعدد العناصر المعروضة
+            intent.putExtra(KEY_POSITION, position + 1);
+            intent.putExtra(KEY_TOTAL, adapter.getCount());
+            startActivity(intent);
+        });
     }
 
     // دالة التصفية: تحدث المحول الموجود
     private void filtrerListe(boolean seulementDisponibles) {
-        // نبني القائمة الجديدة من القائمة الكاملة
         ArrayList<Expert> resultat = new ArrayList<>();
         for (Expert e : listeExperts) {
             if (!seulementDisponibles || e.isEstDisponible()) {
                 resultat.add(e);
             }
         }
-        // نفرغ المحول ونضيف النتيجة (التحديث يتم تلقائيا)
         adapter.clear();
         adapter.addAll(resultat);
     }
