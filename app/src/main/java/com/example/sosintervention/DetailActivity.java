@@ -63,6 +63,7 @@ public class DetailActivity extends AppCompatActivity {
 
         // زر الاتصال
         btnAppeler.setOnClickListener(v -> {
+
             Intent appel = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + tel));
             lancerIntent(appel, "Aucune application d'appel disponible");
         });
