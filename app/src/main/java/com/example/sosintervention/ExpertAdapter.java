@@ -27,7 +27,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
 
-        // إذا لم يكن السطر موجودا نقوم بإنشائه من ملف item_expert.xml
+        // إنشاء السطر إذا لم يكن موجودا
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext())
                     .inflate(R.layout.item_expert, parent, false);
@@ -48,7 +48,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         textNom.setText(expert.getNom());
         textSpecialite.setText(expert.getSpecialite());
 
-        // كتابة السعر، مثلا 45 DT/h
+        // كتابة السعر
         double tarif = expert.getTarifHoraire();
         if (tarif == Math.floor(tarif)) {
             textTarif.setText((int) tarif + " DT/h");
@@ -65,13 +65,12 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
 
         // القاعدة: غير متاح وسعره أكبر تماما من 50 دينارا
         if (!expert.isEstDisponible() && expert.getTarifHoraire() > 50) {
-            // خلفية رمادية فاتحة
+            // خلفية رمادية فاتحة والسعر بالأحمر ومشطوب
             convertView.setBackgroundColor(Color.parseColor("#E0E0E0"));
-            // السعر بالأحمر ومشطوب
             textTarif.setTextColor(Color.RED);
             textTarif.setPaintFlags(textTarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         } else {
-            // الحالة العادية: نعيد الأسلوب الافتراضي (مهم لأن الأسطر يعاد استعمالها)
+            // نعيد الأسلوب الافتراضي لأن الأسطر يعاد استعمالها
             convertView.setBackgroundColor(Color.TRANSPARENT);
             textTarif.setTextColor(textSpecialite.getCurrentTextColor());
             textTarif.setPaintFlags(textTarif.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
