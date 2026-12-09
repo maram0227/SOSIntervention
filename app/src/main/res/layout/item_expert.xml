@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- تصميم سطر واحد من القائمة -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp">
+
+    <!-- أيقونة الاختصاص -->
+    <ImageView
+        android:id="@+id/imageIcone"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Icône de la spécialité" />
+
+    <!-- الاسم والاختصاص والسعر -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <!-- اسم الخبير بخط عريض -->
+        <TextView
+            android:id="@+id/textNom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- الاختصاص -->
+        <TextView
+            android:id="@+id/textSpecialite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+
+        <!-- سعر الساعة -->
+        <TextView
+            android:id="@+id/textTarif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- نقطة التوفر (خضراء أو حمراء) -->
+    <View
+        android:id="@+id/pastille"
+        android:layout_width="16dp"
+        android:layout_height="16dp" />
+
+</LinearLayout>
